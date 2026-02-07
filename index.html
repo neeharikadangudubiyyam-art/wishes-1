@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  height: 100vh;
+
+  /* UPDATED: HIGH HIGHLIGHTING MULTI COLOR BACKGROUND */
+  background: linear-gradient(
+    135deg,
+    #ff0000,
+    #ff7a00,
+    #fff000,
+    #00ff6a,
+    #00c6ff,
+    #0066ff,
+    #8e2de2,
+    #ff0000
+  );
+
+  background-size: 900% 900%;
+  animation: gradientShift 6s infinite alternate;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  padding: 20px;
+}
+
+/* NEW: EXTRA NEON GLOW LAYER */
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: radial-gradient(circle at 20% 30%, rgba(255, 0, 0, 0.45), transparent 60%),
+              radial-gradient(circle at 80% 20%, rgba(255, 165, 0, 0.40), transparent 60%),
+              radial-gradient(circle at 50% 50%, rgba(255, 255, 0, 0.40), transparent 60%),
+              radial-gradient(circle at 25% 75%, rgba(0, 255, 0, 0.40), transparent 60%),
+              radial-gradient(circle at 70% 75%, rgba(0, 198, 255, 0.40), transparent 60%),
+              radial-gradient(circle at 90% 55%, rgba(0, 0, 255, 0.35), transparent 60%),
+              radial-gradient(circle at 50% 10%, rgba(138, 43, 226, 0.45), transparent 60%);
+
+  filter: blur(55px);
+  opacity: 1;
+  animation: glowMove 5s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes glowMove {
+  0% { transform: scale(1) translateX(0px) translateY(0px); }
+  100% { transform: scale(1.3) translateX(70px) translateY(-60px); }
+}
+
+/* NEW: Aurora Layer */
+body .aurora {
+  position: absolute;
+  inset: 0;
+
+  /* UPDATED: MORE STRONG RED GREEN YELLOW ORANGE BLUE VIOLET */
+  background: radial-gradient(circle at 15% 20%, rgba(255, 0, 0, 0.45), transparent 60%),
+              radial-gradient(circle at 80% 25%, rgba(255, 140, 0, 0.42), transparent 60%),
+              radial-gradient(circle at 55% 40%, rgba(255, 255, 0, 0.38), transparent 60%),
+              radial-gradient(circle at 25% 65%, rgba(0, 255, 0, 0.38), transparent 60%),
+              radial-gradient(circle at 70% 70%, rgba(0, 198, 255, 0.40), transparent 60%),
+              radial-gradient(circle at 90% 45%, rgba(0, 0, 255, 0.38), transparent 60%),
+              radial-gradient(circle at 55% 10%, rgba(138, 43, 226, 0.45), transparent 60%);
+
+  filter: blur(40px);
+  opacity: 1;
+  animation: auroraMove 4s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes auroraMove {
+  0% { transform: scale(1) translateX(0px) translateY(0px); }
+  100% { transform: scale(1.35) translateX(80px) translateY(-50px); }
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+/* Extra Gradient Shine */
+body::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+
+  /* UPDATED: MORE VISIBLE MULTI COLOR SHINE */
+  background: linear-gradient(
+    90deg,
+    rgba(255,0,0,0.20),
+    rgba(255,140,0,0.20),
+    rgba(255,255,0,0.20),
+    rgba(0,255,0,0.20),
+    rgba(0,198,255,0.20),
+    rgba(0,0,255,0.20),
+    rgba(138,43,226,0.20),
+    transparent
+  );
+
+  animation: shineBg 3s infinite alternate;
+  z-index: 0;
+}
+
+@keyframes shineBg {
+  0% { opacity: 0.35; }
+  100% { opacity: 0.85; }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 22px;
+  animation: float 8s linear infinite;
+  z-index: 1;
+  filter: drop-shadow(0 0 18px rgba(255,255,255,1));
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(100vh) scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-15vh) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Floating Roses */
+.rose-float {
+  position: absolute;
+  font-size: 28px;
+  opacity: 0.95;
+  animation: floatRose 10s linear infinite;
+  z-index: 1;
+  filter: drop-shadow(0 0 25px rgba(255,0,120,1));
+}
+
+@keyframes floatRose {
+  0% {
+    transform: translateY(110vh) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-20vh) rotate(360deg) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Petals Animation */
+.petal {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.85;
+  animation: fallPetal 12s linear infinite;
+  z-index: 1;
+  filter: drop-shadow(0 0 16px rgba(255,255,255,0.9));
+}
+
+@keyframes fallPetal {
+  0% {
+    transform: translateY(-10vh) translateX(0px) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(160px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Sparkle animation */
+.sparkle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0.95;
+  animation: sparkle 2.5s infinite ease-in-out;
+  z-index: 1;
+  box-shadow: 0 0 30px rgba(255,255,255,1);
+}
+
+@keyframes sparkle {
+  0% { transform: scale(0.5); opacity: 0; }
+  50% { transform: scale(3.5); opacity: 1; }
+  100% { transform: scale(0.5); opacity: 0; }
+}
+
+/* Bubble Glow Particles */
+.bubble {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: rgba(255,255,255,0.30);
+  border-radius: 50%;
+  animation: bubbleMove 10s linear infinite;
+  z-index: 1;
+  filter: blur(1px);
+  box-shadow: 0 0 35px rgba(0,255,255,0.7);
+}
+
+@keyframes bubbleMove {
+  0% {
+    transform: translateY(110vh) scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-25vh) scale(1.8);
+    opacity: 0;
+  }
+}
+
+/* NEW: Shooting Stars */
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 25px rgba(255,255,255,1);
+  animation: shooting 3.5s linear infinite;
+  opacity: 0;
+  z-index: 1;
+}
+
+@keyframes shooting {
+  0% {
+    transform: translateX(-200px) translateY(200px);
+    opacity: 0;
+  }
+  20% { opacity: 1; }
+  100% {
+    transform: translateX(1200px) translateY(-800px);
+    opacity: 0;
+  }
+}
+
+/* Card */
+.card {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(18px);
+  padding: 60px 55px;
+  border-radius: 35px;
+  text-align: center;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+  max-width: 520px;
+  width: 100%;
+  animation: fadeIn 1.5s ease;
+  border: 2px solid rgba(255,255,255,0.35);
+  position: relative;
+  overflow: hidden;
+  z-index: 5;
+  transition: 0.6s;
+}
+
+/* Glowing Border */
+.card::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 35px;
+
+  /* UPDATED: MORE HIGHLIGHTING BORDER COLORS */
+  background: linear-gradient(45deg, 
+    #ff0000, 
+    #ff7a00, 
+    #fff000, 
+    #00ff00, 
+    #00c6ff, 
+    #0066ff,
+    #8e2de2, 
+    #ff0000
+  );
+
+  filter: blur(25px);
+  z-index: -1;
+  opacity: 1;
+  animation: glowBorder 3s infinite linear;
+}
+
+@keyframes glowBorder {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Shine effect on card */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 180%;
+  height: 180%;
+  top: -80%;
+  left: -80%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.75), transparent);
+  transform: rotate(25deg);
+  animation: shine 4.5s infinite;
+  z-index: 1;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-250px) rotate(25deg); opacity: 0; }
+  50% { opacity: 1; }
+  100% { transform: translateX(750px) rotate(25deg); opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 3D Hover Effect */
+.card:hover {
+  transform: scale(1.05) rotateX(6deg) rotateY(-6deg);
+}
+
+/* Title */
+.title {
+  font-family: 'Great Vibes', cursive;
+  font-size: 75px;
+  color: #ffffff;
+  text-shadow: 0 0 28px rgba(255, 0, 0, 1),
+               0 0 35px rgba(255, 255, 0, 0.9),
+               0 0 40px rgba(0, 255, 255, 0.9);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 2;
+}
+
+.subtitle {
+  font-size: 22px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 14px rgba(0,0,0,0.4);
+}
+
+.rose {
+  font-size: 90px;
+  margin-bottom: 18px;
+  animation: pulse 2s infinite;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 28px rgba(255,0,120,1));
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.45) rotate(-4deg); }
+  100% { transform: scale(1); }
+}
+
+.message {
+  font-size: 17px;
+  color: #fff;
+  line-height: 2;
+  font-weight: 400;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 12px rgba(0,0,0,0.25);
+}
+
+.footer {
+  margin-top: 25px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #ffe6eb;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7);
+  position: relative;
+  z-index: 2;
+  min-height: 30px;
+}
+
+/* Typing Effect */
+.typing {
+  border-right: 2px solid white;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  animation: typing 3s steps(40, end), blink 0.7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+@keyframes blink {
+  50% { border-color: transparent; }
+}
+
+/* Button */
+.btn {
+  margin-top: 30px;
+  padding: 14px 40px;
+  border: none;
+  outline: none;
+  background: linear-gradient(45deg, #ff0000, #ff7a00, #fff000, #00ff00, #00c6ff, #8e2de2);
+  color: white;
+  font-size: 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 12px 45px rgba(0, 0, 0, 0.3);
+  transition: 0.4s;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255,255,255,0.55);
+  transform: skewX(-25deg);
+  transition: 0.6s;
+}
+
+.btn:hover::before {
+  left: 120%;
+}
+
+.btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 16px 55px rgba(255,255,255,0.45);
+}
+
+/* Music Button */
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255,255,255,0.25);
+  border: 2px solid rgba(255,255,255,0.35);
+  backdrop-filter: blur(12px);
+  color: white;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 25px;
+  cursor: pointer;
+  z-index: 50;
+  transition: 0.4s;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.music-btn:hover {
+  transform: scale(1.1);
+  background: rgba(255,255,255,0.35);
+}
+
+/* Popup Surprise Box */
+.popup {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px);
+  border: 2px solid rgba(255,255,255,0.4);
+  padding: 30px 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+  z-index: 20;
+  transition: 0.5s;
+}
+
+.popup h2 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 52px;
+  color: #ffffff;
+  text-shadow: 0 0 18px rgba(255,0,120,0.9);
+  animation: popupPulse 1.4s infinite;
+}
+
+@keyframes popupPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.popup p {
+  font-size: 17px;
+  color: white;
+  margin-top: 12px;
+  line-height: 1.8;
+}
+
+.popup.show {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.55);
+  top: 0;
+  left: 0;
+  opacity: 0;
+  visibility: hidden;
+  z-index: 15;
+  transition: 0.5s;
+}
+
+.overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* RESPONSIVE MODEL */
+@media (max-width: 768px) {
+  .card {
+    padding: 45px 30px;
+    border-radius: 28px;
+  }
+  .title {
+    font-size: 58px;
+  }
+  .rose {
+    font-size: 75px;
+  }
+  .subtitle {
+    font-size: 18px;
+  }
+  .message {
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 450px) {
+  .card {
+    padding: 40px 20px;
+  }
+  .title {
+    font-size: 48px;
+  }
+  .rose {
+    font-size: 65px;
+  }
+  .btn {
+    padding: 12px 30px;
+    font-size: 14px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NEW Aurora Layer -->
+<div class="aurora"></div>
+
+<!-- Floating Hearts -->
+<span class="heart" style="left: 5%; animation-delay: 0s;">❤</span>
+<span class="heart" style="left: 15%; animation-delay: 1s;">❤</span>
+<span class="heart" style="left: 30%; animation-delay: 2s;">❤</span>
+<span class="heart" style="left: 45%; animation-delay: 3s;">❤</span>
+<span class="heart" style="left: 60%; animation-delay: 1.5s;">❤</span>
+<span class="heart" style="left: 75%; animation-delay: 2.5s;">❤</span>
+<span class="heart" style="left: 90%; animation-delay: 3.5s;">❤</span>
+
+<!-- Floating Roses -->
+<span class="rose-float" style="left: 20%; animation-delay: 0s;">🌹</span>
+<span class="rose-float" style="left: 50%; animation-delay: 2s;">🌹</span>
+<span class="rose-float" style="left: 80%; animation-delay: 4s;">🌹</span>
+
+<!-- Sparkles -->
+<span class="sparkle" style="top: 20%; left: 15%;"></span>
+<span class="sparkle" style="top: 30%; left: 80%;"></span>
+<span class="sparkle" style="top: 70%; left: 10%;"></span>
+<span class="sparkle" style="top: 75%; left: 90%;"></span>
+
+<!-- Card -->
+<div class="card">
+  <div class="rose">🌹</div>
+  <div class="title">Happy Rose Day</div>
+  <div class="subtitle">My Sweetheart 💖</div>
+  <div class="message">
+    Just like this rose,<br>
+    you fill my life with love,<br>
+    beauty, and happiness.<br>
+    Today and always 💕✨
+  </div>
+  <button class="btn" onclick="showLove()">Click for Surprise 💝</button>
+  <div class="footer" id="loveText">
+    With Love 💕
+  </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlay"></div>
+
+<!-- Popup Surprise -->
+<div class="popup" id="popup">
+  <h2>My Love 💖</h2>
+  <p>
+    You are the most beautiful rose in my life 🌹<br>
+    I promise to love you forever 😘✨
+  </p>
+</div>
+
+<!-- Music Button -->
+<button class="music-btn" onclick="toggleMusic()">🎶 Music</button>
+
+<!-- Audio -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mp3">
+</audio>
+
+<script>
+function showLove() {
+  let loveText = document.getElementById("loveText");
+  loveText.innerHTML = "<span class='typing'>You are my forever Rose 🌹💖 Love You Always 😘✨</span>";
+
+  document.getElementById("popup").classList.add("show");
+  document.getElementById("overlay").classList.add("show");
+
+  setTimeout(() => {
+    document.getElementById("popup").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+  }, 4500);
+}
+
+/* Music Toggle */
+function toggleMusic() {
+  let music = document.getElementById("bgMusic");
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+}
+
+/* Generate More Floating Hearts + Roses + Petals Automatically */
+for (let i = 0; i < 25; i++) {
+  let heart = document.createElement("span");
+  heart.className = "heart";
+  heart.innerHTML = "❤";
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.animationDelay = Math.random() * 5 + "s";
+  heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+  document.body.appendChild(heart);
+}
+
+for (let i = 0; i < 14; i++) {
+  let rose = document.createElement("span");
+  rose.className = "rose-float";
+  rose.innerHTML = "🌹";
+  rose.style.left = Math.random() * 100 + "%";
+  rose.style.animationDelay = Math.random() * 6 + "s";
+  rose.style.fontSize = (Math.random() * 18 + 18) + "px";
+  document.body.appendChild(rose);
+}
+
+for (let i = 0; i < 28; i++) {
+  let petal = document.createElement("span");
+  petal.className = "petal";
+  petal.innerHTML = "🌸";
+  petal.style.left = Math.random() * 100 + "%";
+  petal.style.animationDelay = Math.random() * 8 + "s";
+  petal.style.fontSize = (Math.random() * 15 + 12) + "px";
+  document.body.appendChild(petal);
+}
+
+/* Bubble Glow */
+for (let i = 0; i < 22; i++) {
+  let bubble = document.createElement("span");
+  bubble.className = "bubble";
+  bubble.style.left = Math.random() * 100 + "%";
+  bubble.style.animationDelay = Math.random() * 6 + "s";
+  bubble.style.width = (Math.random() * 18 + 8) + "px";
+  bubble.style.height = bubble.style.width;
+  document.body.appendChild(bubble);
+}
+
+/* NEW Shooting Stars */
+for (let i = 0; i < 8; i++) {
+  let star = document.createElement("span");
+  star.className = "star";
+  star.style.top = Math.random() * 70 + "%";
+  star.style.left = Math.random() * 30 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  document.body.appendChild(star);
+}
+</script>
+
+</body>
+</html>
